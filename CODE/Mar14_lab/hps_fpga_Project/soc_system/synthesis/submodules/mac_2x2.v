@@ -1,0 +1,48 @@
+module mac_2x2 (
+	input  wire         clk,
+	input  wire         reset,
+
+	// Handshake
+	input  wire         start,
+	output reg          done,
+
+	// Matrix A row ai
+	input  wire [31:0] a0,
+	input  wire [31:0] a1,
+
+	// Matrix B column bi
+	input  wire [31:0] b0,
+	input  wire [31:0] b1,
+
+	
+	// Output Matrix O entry oi
+	output reg [63:0] result
+);
+
+/*
+	[ a0 a1 ]   [ b0 ]   [ o0 ]
+	[       ] * [ b1 ] = [    ]
+*/
+
+	reg busy;
+
+	always @(posedge clk or posedge reset) begin
+		if (reset) begin
+			result <= 0;
+			done   <= 0;
+		end
+		else begin
+			// Start computation
+			if (start) begin
+			
+				result <=
+					(a0 * b0) +
+					(a1 * b1);
+
+				done <= 1;
+				
+			end
+		end
+	end
+
+endmodule
