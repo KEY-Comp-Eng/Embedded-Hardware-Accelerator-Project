@@ -4,7 +4,7 @@ The project was modeled after a research architecture for embedded AI accelerati
 
 ## Links
 
-- **YouTube Narration Link:** [PLACEHOLDER FOR YOUTUBE LINK]
+- **YouTube Narration Link:** [https://www.youtube.com/watch?v=-4Wf5qJekSc](https://www.youtube.com/watch?v=-4Wf5qJekSc)
 
 ## Technologies Used
 
